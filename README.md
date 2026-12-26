@@ -13,6 +13,7 @@ Pick answers about face shape, facial thirds and features, body shape, hair type
 - **Steer clear of** – what works against your answers
 - **Close calls** – where your answers disagree, with a suggested compromise
 - **Colour** – shades to try and shades to skip
+- **Also from your answers** – anything that does not change the cut or colour (sensory needs, hearing aids, budget and so on) gets its own space, so no answer goes missing
 
 ## How to use it
 

@@ -106,6 +106,8 @@ button,input{font:inherit;color:inherit}
 .tcard>summary::after{content:"Show";font-size:14px;font-weight:500;text-decoration:underline}
 .tcard[open]>summary::after{content:"Hide"}
 .ans{padding:14px;display:grid;gap:8px;border-top:1px solid var(--line)}
+.alsohead{background:var(--band);color:var(--band-text);padding:12px 14px;font-weight:700;font-size:17px;margin:0}
+.also .ans{border-top:0}
 .ans h4{font-size:17px;color:var(--ink)}
 .ans .goal{font-size:15px}
 .dd{display:grid;gap:8px}
@@ -212,7 +214,8 @@ function buildRecipe(data, tally) {
 }
 function stylistScript(sum) {
   var r = {}; sum.recipe.forEach(function (x) { r[x.key] = x; });
-  if (!sum.recipe.length) return '';
+  var talk = sum.also.filter(function (a) { return a.q.topic !== 'hair'; }).map(function (a) { return a.o.label.toLowerCase(); });
+  if (!sum.recipe.length) return talk.length ? 'I\'d like to talk through: ' + talk.join(', ') + '.' : '';
   var first = r.length && r.length.say ? 'I\'d like ' + r.length.say : 'I\'d like a cut';
   if (r.shape) first += ' with ' + r.shape.say;
   var extras = []; if (r.fringe) extras.push(r.fringe.say); if (r.parting) extras.push(r.parting.say);
@@ -222,6 +225,7 @@ function stylistScript(sum) {
   if (r.volume) s.push(r.volume.say);
   if (sum.steer.length) s.push('Please avoid: ' + sum.steer.slice(0, 4).map(function (e) { return e.label.toLowerCase(); }).join('; ') + '.');
   if (sum.hair.length) s.push('About my hair: ' + sum.hair.join(', ').toLowerCase() + '.');
+  if (talk.length) s.push('I\'d also like to talk through: ' + talk.join(', ') + '.');
   return s.join(' ');
 }
 function computeSummary(data, topics, answers) {
@@ -264,6 +268,21 @@ function computeSummary(data, topics, answers) {
     (s.do.length && s.dont.length ? out.shadesMixed : (s.dont.length ? out.shadesSkip : (s.do.length > 1 ? out.shadesBest : out.shadesAlso))).push(s);
   });
   out.recipe = buildRecipe(data, tally);
+  // Answers that fed nothing above (no cut verdict, steer-clear, close call or shade) get their own section,
+  // so every answer shows up somewhere in the main summary.
+  var seen = {}, ROWS = { length: ['SHORT', 'MID', 'LONG'], shape: ['LAYERS', 'BLUNT'], fringe: ['FRINGE_SOFT', 'FRINGE_FULL'], parting: ['SIDEPART', 'CENTRE'], finish: ['WAVES', 'FLAT'], volume: ['CROWN', 'SIDES', 'JAW_FULL'] };
+  out.recipe.forEach(function (r) { ROWS[r.key].forEach(function (tag) { seen[tag] = true; }); });
+  out.steer.concat(out.close).forEach(function (e) { seen[e.tag] = true; });
+  out.also = [];
+  picked.forEach(function (p) {
+    p.opts.forEach(function (o) {
+      if (o.neutral) return;
+      var fed = o.do.concat(o.dont).some(function (it) {
+        return (it.tags || []).some(function (tag) { return seen[tag]; }) || (p.q.topic === 'colour' && (it.sw || []).length > 0);
+      });
+      if (!fed) out.also.push({ q: p.q, o: o });
+    });
+  });
   out.say = stylistScript(out);
   return out;
 }
@@ -278,6 +297,10 @@ function summaryText(data, sum) {
   block('SHADES: ALSO WORTH A LOOK', sum.shadesAlso, function (s) { return s.name; });
   block('SHADES TO SKIP', sum.shadesSkip, function (s) { return s.name; });
   block('SHADES WITH MIXED MESSAGES', sum.shadesMixed, function (s) { return s.name + '. Yes: ' + s.do.join(', ') + '. No: ' + s.dont.join(', '); });
+  block('ALSO FROM YOUR ANSWERS', sum.also, function (a) {
+    var d = a.o.do.map(function (it) { return it.t; }), n = a.o.dont.map(function (it) { return it.t; });
+    return a.o.label + '.' + (d.length ? ' Do: ' + d.join('; ') + '.' : '') + (n.length ? ' Don\'t: ' + n.join('; ') + '.' : '');
+  });
   block('NOT ANSWERED YET', sum.unanswered, function (q) { return q.title; });
   L.push('', 'YOUR ANSWERS IN FULL');
   if (sum.neutral.length) L.push('No limits from: ' + sum.neutral.join(', '));
@@ -443,6 +466,9 @@ function summaryText(data, sum) {
       if (sum.shadesSkip.length) h += '<div class="box dont"><h3>' + DONT_IC + 'Shades to skip</h3>' + shades(sum.shadesSkip) + '</div>';
       if (sum.shadesMixed.length) h += '<div class="box mix"><h3>' + MIX_IC + 'Mixed: one answer says yes, another says no</h3>' + shades(sum.shadesMixed) + '</div>';
     }
+    if (sum.also.length) h += '<h2 class="sec">Also from your answers</h2><p class="note">These do not change the cut or colour above, so they get their own space. Say them at your appointment.</p>' + sum.also.map(function (a) {
+      return '<div class="tcard also" style="' + vars(topic(a.q.topic)) + '"><p class="alsohead">' + esc(a.q.title + ': ' + a.o.name) + '</p><div class="ans">' + ddHtml(a.o) + '</div></div>';
+    }).join('');
     if (sum.unanswered.length) h += '<h2 class="sec">Not answered yet</h2><div class="box plain" data-noexport><div class="chips">' + sum.unanswered.map(function (q) {
       return '<span class="chip" style="' + vars(topic(q.topic)) + '">' + esc(q.title) + '</span>';
     }).join('') + '</div><p class="note">More answers make the verdicts sharper.</p><button type="button" class="btn" data-act="gaps">Answer the rest</button></div>';
@@ -476,6 +502,8 @@ function summaryText(data, sum) {
   }
   function msg(t) { var m = document.getElementById('msg'); if (m) { m.textContent = t; m.scrollIntoView({ block: 'nearest' }); } }
   function copy(text, ok) {
+    var host = window.AndroidHost;
+    if (host && typeof host.copyText === 'function') { try { host.copyText(String(text)); msg(ok); return; } catch (e) {} }
     var fallback = function () {
       document.getElementById('copybox').innerHTML = '<textarea class="copy" readonly aria-label="Text to copy"></textarea>';
       var ta = document.querySelector('textarea.copy'); ta.value = text; ta.focus(); ta.select();
@@ -540,12 +568,27 @@ function summaryText(data, sum) {
     save(); syncFace();
   });
 
+  window.__hostBack = function () {
+    var b = app.querySelector('[data-act="back"]');
+    if (b) { b.click(); return true; }
+    if (state.screen !== 'start') { renderStart(); return true; }
+    return false;
+  };
+
   load();
   renderStart();
-  // Standalone page: save with the browser's own download.
+  // Standalone page: save with the browser's own download, or the Android app's save screen.
   dl = { save: function (o) {
     return new Promise(function (resolve, reject) {
       try {
+        var host = window.AndroidHost;
+        if (host && typeof host.saveFile === 'function') {
+          window.__hostSaveDone = function (result) {
+            if (result === 'saved') resolve(); else reject(result === 'cancelled' ? { code: 'declined' } : new Error('save failed'));
+          };
+          host.saveFile(String(o.filename), String(o.data));
+          return;
+        }
         var url = URL.createObjectURL(new Blob([o.data], { type: 'text/html;charset=utf-8' }));
         var a = document.createElement('a');
         a.href = url; a.download = o.filename; a.style.display = 'none';
