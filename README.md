@@ -1,5 +1,9 @@
 # Hair consultation quiz
 
+<p align="center">
+  <img width="477" height="692" alt="index" src="https://github.com/user-attachments/assets/d738a1b3-2dc5-4e16-a201-861fd3967b0e">
+</p>
+
 A tap-through quiz that turns hairdressing consultation rules of thumb into one personal summary you can take to a stylist.
 
 Pick answers about face shape, facial thirds and features, body shape, hair type, colouring and day-to-day life. At the end you get:
