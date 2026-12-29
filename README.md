@@ -6,54 +6,52 @@
 
 A tap-through quiz that turns hairdressing consultation rules of thumb into one personal summary you can take to a stylist.
 
-Pick answers about face shape, facial thirds and features, body shape, hair type, colouring and day-to-day life. At the end you get:
+Pick answers about face shape, features, body shape, hair type, what bugs you about your hair, colour and day-to-day life. At the end you get:
 
-- **Your cut** – one verdict each for length, shape, fringe, parting, finish and volume
-- **Say this to your stylist** – a ready-to-copy script
+- **The length that suits you** – worked out from your answers, with the length you want shown beside it
+- **Cut ideas** – named haircuts from a library of 30, each with why it suits you, what to watch for and what to ask for
+- **The details** – shape, fringe, parting, finish and volume
+- **Your colour plan** – what it takes to get from the colour you have to the colour you want, with placement, grey and upkeep checked against each other
+- **Say this to your stylist** – a ready-to-copy script, or a short message to send
 - **Steer clear of** – what works against your answers
-- **Close calls** – where your answers disagree, with a suggested compromise
-- **Colour** – shades to try and shades to skip
-- **Also from your answers** – anything that does not change the cut or colour (sensory needs, hearing aids, budget and so on) gets its own space, so no answer goes missing
+- **Sensory needs and allergies** – reasonable adjustments to ask for, with space to say it in your own words
 
 ## How to use it
 
 Download `index.html` and open it in any web browser, on a phone or a computer. That one file is the whole app.
 
-- Choose the topics you want, then tap through the questions.
+- Choose the topics you want, then tap through the questions. Some questions only show after certain answers.
 - Skip anything you are not sure about. You can go back later and answer only the ones you skipped.
-- Not sure of your face shape? The face shape question has a calculator: measure face length and width and it works it out.
+- Not sure of your face shape? Measure it on a photo: you move the guides, and the quiz works out the shape. The photo stays on your device.
+- Colour is picked on a colour wheel: how dark, then which tone. Tap a pick again to undo it.
 - On the summary, use **Copy everything as text** or **Save as a file** to keep it.
 
-## Print-out flow charts
+## Android app
 
-The same rules of thumb as 25 colour-coded A4 sheets, one factor per sheet, each with do's and don'ts. They are in the `print` folder:
+`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (Android 6 or newer).
 
-- `print/Hair-consultation-flow-charts.pdf` – all 25 sheets in one file, with a bookmark for each sheet
-- `print/sheets/` – every sheet as its own PDF, for when you only want one or two
+- It asks for no permissions and has no internet access.
+- It is not on the Play Store. Download the file on your phone, open it, and allow the install when Android asks.
+- The source is in the `android` folder. `android/build.sh` builds it with plain command-line tools and your own signing key.
 
-| Sheets | Topic |
-| --- | --- |
-| 1 | Start here: which sheet to go to |
-| 2–4 | Face shape, including how to measure it |
-| 5–9 | Proportions and features: facial thirds, side profile, nose, ears, eyes, neck, jaw, glasses |
-| 10–12 | Body shape and height |
-| 13–17 | Hair type: strand thickness, curl pattern, density, growth patterns, condition and safety tests |
-| 18–21 | Colour: skin undertone, skin depth, eye colour, grey and upkeep |
-| 22–25 | Real life: lifestyle, factors people forget, and what to do when sheets disagree |
+## How the quiz decides
 
-Print on A4 in colour at 100% (or "fit to page"). Each topic has its own colour band, so the sheets are easy to sort.
+`decision-tree.html` shows the full logic: every question, every answer, and what each answer does to the length, the haircuts and the colour plan. It also has a card for each haircut listing every answer that pushes it up, down or out. Download it and open it in a browser.
+
+It is made from the quiz's own logic, so it matches what the quiz does.
 
 ## Privacy
 
 - No account, no sign-up, no tracking, no adverts.
 - Your answers are saved only in your own browser (local storage) so you can pick up where you left off. They are never sent anywhere.
+- A photo you measure is read in the page only. It is not saved and not uploaded.
 - The page makes no outside requests. The font is built into the file, so it works offline.
 - **Start again** wipes your saved answers.
 
 ## Good to know
 
-These are rules of thumb, not laws. They are a starting point for a conversation with your hairdresser, not a replacement for one.
+These are rules of thumb, not laws. They are a starting point for a conversation with your hairdresser, not a replacement for one. Colour most of all: the strand test and your colourist decide.
 
 ## Font
 
-The quiz and the print-out sheets are set in [Lexend](https://github.com/googlefonts/lexend), which is used under the SIL Open Font License 1.1. The licence is in `LICENSE-Lexend.txt`.
+The quiz is set in [Lexend](https://github.com/googlefonts/lexend), which is used under the SIL Open Font License 1.1. The licence is in `LICENSE-Lexend.txt`.
