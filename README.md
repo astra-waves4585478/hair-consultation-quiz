@@ -12,6 +12,10 @@ A tap-through quiz that turns hairdressing consultation rules of thumb into one 
   <img src="screenshots/cut-ideas.png" width="250" alt="The result: haircuts that suit you, with why and what to ask for">
   <img src="screenshots/colour-plan.png" width="250" alt="The result: your colour plan">
 </p>
+<p align="center">
+  <img src="screenshots/message.png" width="250" alt="The result: a message for your stylist, ready to copy and send">
+  <img src="screenshots/try-on.png" width="250" alt="The result: a ready-made prompt for an AI app, to see haircuts and hairstyles on your own photo">
+</p>
 
 The screenshots use made-up answers. The face in the measuring tool is a drawing.
 
@@ -23,7 +27,8 @@ Pick answers about face shape, features, body shape, hair type, what bugs you ab
 - **Cut ideas** – named haircuts from a library of 30, each with why it suits you, what to watch for and what to ask for. They always agree with the rest of your result
 - **The details** – shape, fringe, parting, finish and volume
 - **Your colour plan** – what it takes to get from the colour you have to the colour you want, with placement, grey and upkeep checked against each other
-- **Say this to your stylist** – a ready-to-copy script, or a short message to send
+- **Message for your stylist** – ready to copy and send, with a short version to say on the phone
+- **See it on you first** – a ready-made prompt for an AI app. Your results are the frame, and the AI finds current and past haircuts and hairstyles that fit it, shown on your own photo
 - **Steer clear of** – what works against your answers
 - **Sensory needs and allergies** – reasonable adjustments to ask for, with space to say it in your own words
 
@@ -35,11 +40,13 @@ Download `index.html` and open it in any web browser, on a phone or a computer. 
 - Skip anything you are not sure about. You can go back later and answer only the ones you skipped.
 - Not sure of your face shape? Measure it on a photo: you move the guides, and the quiz works out the shape. The photo stays on your device.
 - Colour is picked on a colour wheel: how dark, then which tone. Tap a pick again to undo it.
-- On the summary, use **Copy everything as text** or **Save as a file** to keep it.
+- On the summary, copy the **Message for your stylist** and text or email it before you go, or show it on your phone.
+- To see ideas on yourself first, copy the prompt under **See it on you first** into an AI app that can edit photos, and add your own photo. Try more than one AI app: each one draws it differently.
+- Use **Copy everything as text** or **Save as a file** to keep the whole summary.
 
 ## Android app
 
-`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (version 2.1, for Android 6 or newer).
+`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (version 2.6, for Android 6 or newer).
 
 - It asks for no permissions and has no internet access.
 - It is not on the Play Store. Download the file on your phone, open it, and allow the install when Android asks.
@@ -47,7 +54,7 @@ Download `index.html` and open it in any web browser, on a phone or a computer. 
 
 ## How the quiz decides
 
-`decision-tree.html` shows the full logic: every question, every answer, and what each answer does to the length, the haircuts and the colour plan. It also has a card for each haircut listing every answer that pushes it up, down or out. Download it and open it in a browser.
+`decision-tree.html` shows the full logic: every question, every answer, and what each answer does to the length, the haircuts, the colour plan and the message. Every answer changes something in the result. It also has a card for each haircut listing every answer that pushes it up, down or out. Download it and open it in a browser.
 
 It is made from the quiz's own logic, so it matches what the quiz does.
 
@@ -57,6 +64,7 @@ It is made from the quiz's own logic, so it matches what the quiz does.
 - Your answers are saved only in your own browser (local storage) so you can pick up where you left off. They are never sent anywhere.
 - A photo you measure is read in the page only. It is not saved and not uploaded.
 - The page makes no outside requests. The font is built into the file, so it works offline.
+- The AI prompt is only text for you to copy. The quiz sends nothing to any AI. If you paste it into an AI app with a photo, the photo goes to that app, so check how it uses photos first. Health, allergy, sensory and body answers are left out of the prompt.
 - **Start again** wipes your saved answers.
 
 ## Good to know
