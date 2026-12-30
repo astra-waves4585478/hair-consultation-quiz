@@ -53,13 +53,6 @@ The pictures use made-up answers. The face in the measuring tool is a drawing.
 
 - It asks for no permissions and has no internet access.
 - It is not on the Play Store. Download the file on your phone, open it, and allow the install when Android asks.
-- The source is in the `android` folder, so you can see exactly what the app does.
-
-## How the quiz decides
-
-`decision-tree.html` shows the full logic: every question, every answer, and what each answer does to the length, the haircuts, the colour plan and the message. Every answer changes something in the result. It also has a card for each haircut listing every answer that pushes it up, down or out. Download it and open it in a browser.
-
-It is made from the quiz's own logic, so it matches what the quiz does.
 
 ## Privacy
 
@@ -78,7 +71,7 @@ These are rules of thumb, not laws. They are a starting point for a conversation
 
 © 2026 astra-waves4585478. All rights reserved.
 
-You are welcome to use the quiz. Please do not copy, change or republish it, or any part of it, without permission. This is not an open-source project: the code is public so you can see exactly what the app does with your answers. The full notice is in `LICENSE`.
+You are welcome to use the quiz. Please do not copy, change or republish it, or any part of it, without permission. This is not an open-source project. The full notice is in `LICENSE`.
 
 ## Font
 
