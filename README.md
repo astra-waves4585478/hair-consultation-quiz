@@ -1,36 +1,35 @@
 # Hair consultation quiz
 
-A tap-through quiz that turns hairdressing consultation rules of thumb into one personal summary you can take to a stylist.
+**Know what to ask for before you sit in the chair.**
 
-<p align="center">
-  <img src="screenshots/start.png" width="250" alt="Start screen: choose the topics you want to check">
-  <img src="screenshots/question.png" width="250" alt="A question screen: face shape, with a button to measure from a photo">
-  <img src="screenshots/measure.png" width="250" alt="The measuring tool, shown on a drawing of a face">
-</p>
-<p align="center">
-  <img src="screenshots/colour-wheel.png" width="250" alt="The colour picker: how dark, then which tone on a colour wheel">
-  <img src="screenshots/cut-ideas.png" width="250" alt="The result: haircuts that suit you, with why and what to ask for">
-  <img src="screenshots/colour-plan.png" width="250" alt="The result: your colour plan">
-</p>
-<p align="center">
-  <img src="screenshots/message.png" width="250" alt="The result: a message for your stylist, ready to copy and send">
-  <img src="screenshots/try-on.png" width="250" alt="The result: a ready-made prompt for an AI app, to see haircuts and hairstyles on your own photo">
-</p>
+Ever left the salon with a cut you did not ask for? This quiz works out what suits your face, your hair and your life. Then it writes the message for your stylist, so you get what you came for.
 
-The screenshots use made-up answers. The face in the measuring tool is a drawing.
+Free. No account. No adverts. Works offline. Nothing leaves your phone.
 
-## What you get
+![Two screens from the result: haircuts that suit you, and a ready-made message for your stylist](https://raw.githubusercontent.com/astra-waves4585478/hair-consultation-quiz/main/screenshots/results.png)
 
-Pick answers about face shape, features, body shape, hair type, what bugs you about your hair, colour and day-to-day life. At the end you get:
+## What it does
 
-- **The length that suits you** – worked out from your answers, with the length you want shown beside it
-- **Cut ideas** – named haircuts from a library of 30, each with why it suits you, what to watch for and what to ask for. They always agree with the rest of your result
-- **The details** – shape, fringe, parting, finish and volume
-- **Your colour plan** – what it takes to get from the colour you have to the colour you want, with placement, grey and upkeep checked against each other
-- **Message for your stylist** – ready to copy and send, with a short version to say on the phone
-- **See it on you first** – a ready-made prompt for an AI app. Your results are the frame, and the AI finds current and past haircuts and hairstyles that fit it, shown on your own photo
-- **Steer clear of** – what works against your answers
-- **Sensory needs and allergies** – reasonable adjustments to ask for, with space to say it in your own words
+- **Finds what suits you.** The length, shape, fringe, parting and finish that fit your face shape, your features and your hair type. The length you want is shown beside it.
+- **Measures your face from a photo.** Face shape, facial thirds, eye spacing, side profile and the short hair test, with no ruler. The photo stays on your device.
+- **Names the haircuts.** Ideas from a library of 30 cuts, each with why it suits you, what to watch for and exactly what to ask for.
+- **Plans your colour.** What it takes to get from the colour you have to the colour you want, where to place it to flatter your face, what to do with grey, and whether the upkeep fits your life. Not sure what colour? It suggests one.
+- **Writes the message for your stylist.** Ready to copy and send, with a short version to say on the phone.
+- **Shows you first.** A ready-made prompt for an AI app, to see current and past haircuts and hairstyles on your own photo before you book.
+- **Speaks up for you.** Sensory needs, allergies and hearing aids go into the message, so you do not have to explain them out loud.
+- **Tells you what to steer clear of**, and why.
+
+![The photo measuring tool, shown on a drawing of a face, and the colour wheel](https://raw.githubusercontent.com/astra-waves4585478/hair-consultation-quiz/main/screenshots/measure-and-colour.png)
+
+## It is for you if
+
+- You never know what to ask for.
+- You freeze in the chair, or find it hard to speak up.
+- You want a change, but do not know what would suit you.
+- Salons are hard for you: the noise, the small talk, the touch or the smells.
+- You are tired of paying for a cut or colour you did not want.
+
+![Two more screens from the result: your colour plan, and the prompt for seeing styles on your own photo](https://raw.githubusercontent.com/astra-waves4585478/hair-consultation-quiz/main/screenshots/colour-plan-and-try-on.png)
 
 ## How to use it
 
@@ -43,6 +42,10 @@ Download `index.html` and open it in any web browser, on a phone or a computer. 
 - On the summary, copy the **Message for your stylist** and text or email it before you go, or show it on your phone.
 - To see ideas on yourself first, copy the prompt under **See it on you first** into an AI app that can edit photos, and add your own photo. Try more than one AI app: each one draws it differently.
 - Use **Copy everything as text** or **Save as a file** to keep the whole summary.
+
+![The start screen, where you choose your topics, and a question with the Measure from a photo button](https://raw.githubusercontent.com/astra-waves4585478/hair-consultation-quiz/main/screenshots/start-and-question.png)
+
+The pictures use made-up answers. The face in the measuring tool is a drawing.
 
 ## Android app
 
