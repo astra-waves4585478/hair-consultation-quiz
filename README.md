@@ -1,15 +1,26 @@
 # Hair consultation quiz
 
+A tap-through quiz that turns hairdressing consultation rules of thumb into one personal summary you can take to a stylist.
+
 <p align="center">
-  <img width="477" height="692" alt="index" src="https://github.com/user-attachments/assets/d738a1b3-2dc5-4e16-a201-861fd3967b0e">
+  <img src="screenshots/start.png" width="250" alt="Start screen: choose the topics you want to check">
+  <img src="screenshots/question.png" width="250" alt="A question screen: face shape, with a button to measure from a photo">
+  <img src="screenshots/measure.png" width="250" alt="The measuring tool, shown on a drawing of a face">
+</p>
+<p align="center">
+  <img src="screenshots/colour-wheel.png" width="250" alt="The colour picker: how dark, then which tone on a colour wheel">
+  <img src="screenshots/cut-ideas.png" width="250" alt="The result: haircuts that suit you, with why and what to ask for">
+  <img src="screenshots/colour-plan.png" width="250" alt="The result: your colour plan">
 </p>
 
-A tap-through quiz that turns hairdressing consultation rules of thumb into one personal summary you can take to a stylist.
+The screenshots use made-up answers. The face in the measuring tool is a drawing.
+
+## What you get
 
 Pick answers about face shape, features, body shape, hair type, what bugs you about your hair, colour and day-to-day life. At the end you get:
 
 - **The length that suits you** – worked out from your answers, with the length you want shown beside it
-- **Cut ideas** – named haircuts from a library of 30, each with why it suits you, what to watch for and what to ask for
+- **Cut ideas** – named haircuts from a library of 30, each with why it suits you, what to watch for and what to ask for. They always agree with the rest of your result
 - **The details** – shape, fringe, parting, finish and volume
 - **Your colour plan** – what it takes to get from the colour you have to the colour you want, with placement, grey and upkeep checked against each other
 - **Say this to your stylist** – a ready-to-copy script, or a short message to send
@@ -28,7 +39,7 @@ Download `index.html` and open it in any web browser, on a phone or a computer. 
 
 ## Android app
 
-`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (Android 6 or newer).
+`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (version 2.1, for Android 6 or newer).
 
 - It asks for no permissions and has no internet access.
 - It is not on the Play Store. Download the file on your phone, open it, and allow the install when Android asks.
