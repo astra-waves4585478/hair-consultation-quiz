@@ -53,7 +53,7 @@ The pictures use made-up answers. The face in the measuring tool is a drawing.
 
 - It asks for no permissions and has no internet access.
 - It is not on the Play Store. Download the file on your phone, open it, and allow the install when Android asks.
-- The source is in the `android` folder. `android/build.sh` builds it with plain command-line tools and your own signing key.
+- The source is in the `android` folder, so you can see exactly what the app does.
 
 ## How the quiz decides
 
@@ -74,6 +74,12 @@ It is made from the quiz's own logic, so it matches what the quiz does.
 
 These are rules of thumb, not laws. They are a starting point for a conversation with your hairdresser, not a replacement for one. Colour most of all: the strand test and your colourist decide.
 
+## Copyright
+
+© 2026 astra-waves4585478. All rights reserved.
+
+You are welcome to use the quiz. Please do not copy, change or republish it, or any part of it, without permission. This is not an open-source project: the code is public so you can see exactly what the app does with your answers. The full notice is in `LICENSE`.
+
 ## Font
 
-The quiz is set in [Lexend](https://github.com/googlefonts/lexend), which is used under the SIL Open Font License 1.1. The licence is in `LICENSE-Lexend.txt`.
+The quiz is set in [Lexend](https://github.com/googlefonts/lexend), which is used under the SIL Open Font License 1.1. That licence covers the font only. It is in `fonts/LICENSE-Lexend.txt`.
