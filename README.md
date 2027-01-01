@@ -10,7 +10,7 @@ No AI runs inside this quiz. It is built on hairdressing knowledge and expertise
 
 Free. No account. No adverts. Works offline. Nothing leaves your phone.
 
-**[Open the quiz](https://astra-waves4585478.github.io/hair-consultation-quiz/)** · **[See how it decides](https://astra-waves4585478.github.io/hair-consultation-quiz/decision-tree.html)** · **[Tell us what it got wrong](https://github.com/astra-waves4585478/hair-consultation-quiz/issues)**
+**[Open the quiz](https://astra-waves4585478.github.io/hair-consultation-quiz/)** · **[Tell us what it got wrong](https://github.com/astra-waves4585478/hair-consultation-quiz/issues)**
 
 ![The results page: an at-a-glance card, five colour blocks and the haircut ideas](https://raw.githubusercontent.com/astra-waves4585478/hair-consultation-quiz/main/screenshots/results.png)
 
@@ -61,12 +61,11 @@ Open the quiz from the link at the top, or download `index.html` and open it in 
 
 Picture: a colour plan, and the prompt for seeing styles on your own photo.
 
-## See how it works, and help make it better
+## Help make it better
 
-Nothing is hidden. This quiz gets better when people can see why it said what it said.
+This quiz gets better with feedback.
 
-- **[The decision tree](https://astra-waves4585478.github.io/hair-consultation-quiz/decision-tree.html)** shows every question, every answer and what each one does to the result. It is built from the quiz's own logic, so it cannot drift from it.
-- **`index.html`** is the whole quiz in one file you can read.
+- **`index.html`** is the whole quiz in one file.
 - **`android/`** has the source for the Android app.
 
 If the quiz got something wrong for you, or your hair type, face or style is not covered well, please [open an issue](https://github.com/astra-waves4585478/hair-consultation-quiz/issues). Hairdressers and colourists: your corrections are especially welcome. Say what you answered and what you expected. Please do not post photos of yourself or anything private.
