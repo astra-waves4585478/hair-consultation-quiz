@@ -10,7 +10,7 @@ No AI runs inside this quiz. It is built on hairdressing knowledge and expertise
 
 Free. No account. No adverts. Works offline. Nothing leaves your phone.
 
-**[Open the quiz](https://astra-waves4585478.github.io/hair-consultation-quiz/)** · **[Tell us what it got wrong](https://github.com/astra-waves4585478/hair-consultation-quiz/issues)**
+**[Open the quiz](https://astra-waves4585478.github.io/hair-consultation-quiz/)** · **[Tell us what it got wrong](https://github.com/astra-waves4585478/hair-consultation-quiz/issues)** · **[Terms and privacy](https://astra-waves4585478.github.io/hair-consultation-quiz/terms.html)**
 
 ![The results page: an at-a-glance card, five colour blocks and the haircut ideas](https://raw.githubusercontent.com/astra-waves4585478/hair-consultation-quiz/main/screenshots/results.png)
 
@@ -120,6 +120,8 @@ Picture: the start screen, and a question with the "Measure from a photo" button
 © 2026 astra-waves4585478. All rights reserved.
 
 You are welcome to use the quiz, read how it works and suggest improvements. Please do not copy, change or republish it, or any part of it, without permission. This is not an open-source project. The full notice is in `LICENSE`.
+
+The terms of use, privacy details and safety notes are on the [Terms and privacy](https://astra-waves4585478.github.io/hair-consultation-quiz/terms.html) page.
 
 ## Font
 
