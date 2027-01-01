@@ -66,7 +66,6 @@ Picture: a colour plan, and the prompt for seeing styles on your own photo.
 This quiz gets better with feedback.
 
 - **`index.html`** is the whole quiz in one file.
-- **`android/`** has the source for the Android app.
 
 If the quiz got something wrong for you, or your hair type, face or style is not covered well, please [open an issue](https://github.com/astra-waves4585478/hair-consultation-quiz/issues). Hairdressers and colourists: your corrections are especially welcome. Say what you answered and what you expected. Please do not post photos of yourself or anything private.
 
