@@ -71,7 +71,7 @@ If the quiz got something wrong for you, or your hair type, face or style is not
 
 ## Android app
 
-`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (version 3.0, for Android 6 or newer).
+`android/Hair-consultation-quiz.apk` is the same quiz as an Android app (version 3.1, for Android 6 or newer).
 
 - It asks for no permissions and has no internet access.
 - It is not on the Play Store. Download the file on your phone, open it, and allow the install when Android asks.
